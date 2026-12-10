@@ -110,6 +110,8 @@ services:
       - "9015:9015"
     depends_on:
       - redis
+    volumes:
+      - keyshare:/tmp/share    
 
   #------------------------------------------------------------------------------------------------
   #For Minimal use on Standalone
