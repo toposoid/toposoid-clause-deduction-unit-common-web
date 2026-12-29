@@ -1,11 +1,18 @@
 name: Test And Build
 on:
   workflow_call:
+    inputs:
+      target_branch:
+        required: true
+        type: string  
+      target_version:
+        required: true
+        type: string  
 env:
   PJ_ACTOR: toposoid
   PJ_REPO: toposoid-clause-deduction-unit-common-web
-  PJ_BRANCH: feature
-  PJ_VERSION: 0.7-SNAPSHOT
+  PJ_BRANCH: ${{ inputs.target_branch }}
+  PJ_VERSION: ${{ inputs.target_version }}
 jobs:
   unit-test_toposoid-clause-deduction-unit-common-web-arm64:
     runs-on: [self-hosted, linux, ARM64]

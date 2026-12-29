@@ -27,7 +27,7 @@ The first startup takes a long time until docker pull finishes.
 # Please refer to the following for information on registering data to try deduction.
 # ref. https://github.com/toposoid/toposoid-knowledge-register-web
 #for example
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -58,7 +58,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 ```
 ```bash
 # Deduction
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+ TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh" | tr -d '\r\n') && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
   "analyzedSentenceObjects": [
     {
       "nodeMap": {
@@ -225,11 +225,9 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
       },
       "deductionResult": {
         "deductionPhaseType": 1,
-        "havePremiseInGivenProposition": false,
         "coveredPropositionEdges": [],
-        "status": false,
         "evidenceKnowledgeList": [],
-        "authenticityType": 2
+        "authenticityType": 0
       }
     }
   ],
@@ -240,6 +238,303 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
     "maxTargetKnowledgeCount": 10
   }
 }' http://localhost:9201/execute
+```
+
+## Output
+```json
+{
+  "analyzedSentenceObjects": [
+    {
+      "nodeMap": {
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-2": {
+          "localContext": {
+            "domains": {
+              "": ""
+            },
+            "categories": {
+              "": ""
+            },
+            "rangeExpressions": {
+              "": {}
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": []
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "易し。",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "やさし。",
+            "normalizedNameYomi": "やさしい",
+            "parentId": -1,
+            "isDenialWord": false,
+            "normalizedName": "易しい",
+            "currentId": 2,
+            "morphemes": [
+              "形容詞,*,イ形容詞イ段,文語基本形",
+              "特殊,句点,*,*"
+            ],
+            "isMainSection": true,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "文末"
+          },
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170"
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-1": {
+          "localContext": {
+            "domains": {
+              "産む": "家庭・暮らし"
+            },
+            "categories": {
+              "": ""
+            },
+            "rangeExpressions": {
+              "": {}
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": []
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "産むが",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "うむが",
+            "normalizedNameYomi": "うむ",
+            "parentId": 2,
+            "isDenialWord": false,
+            "normalizedName": "産む",
+            "currentId": 1,
+            "morphemes": [
+              "動詞,*,子音動詞マ行,基本形",
+              "助詞,接続助詞,*,*"
+            ],
+            "isMainSection": false,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "連用"
+          },
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170"
+        },
+        "4a2994a1-ec7a-438b-a290-0cfb563a5170-0": {
+          "localContext": {
+            "domains": {
+              "": ""
+            },
+            "categories": {
+              "": ""
+            },
+            "rangeExpressions": {
+              "": {}
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": []
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "案ずるより",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "あんずるより",
+            "normalizedNameYomi": "あんずる",
+            "parentId": 1,
+            "isDenialWord": false,
+            "normalizedName": "案ずる",
+            "currentId": 0,
+            "morphemes": [
+              "動詞,*,ザ変動詞,基本形",
+              "助詞,接続助詞,*,*"
+            ],
+            "isMainSection": false,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "連用"
+          },
+          "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+          "nodeId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170"
+        }
+      },
+      "edgeList": [
+        {
+          "hasInclusion": false,
+          "dependType": "D",
+          "parallelType": "-",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "logicType": "-",
+          "caseStr": "連用"
+        },
+        {
+          "hasInclusion": false,
+          "dependType": "D",
+          "parallelType": "-",
+          "destinationId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+          "sourceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+          "logicType": "-",
+          "caseStr": "連用"
+        }
+      ],
+      "knowledgeBaseSemiGlobalNode": {
+        "propositionId": "612bf3d6-bdb5-47b9-a3a6-185015c8c414",
+        "localContextForFeature": {
+          "lang": "ja_JP",
+          "knowledgeFeatureReferences": []
+        },
+        "sentenceType": 1,
+        "documentId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+        "sentenceId": "4a2994a1-ec7a-438b-a290-0cfb563a5170",
+        "sentence": "案ずるより産むが易し。"
+      },
+      "deductionResult": {
+        "authenticityType": 1,
+        "coveredPropositionEdges": [
+          {
+            "sourceNode": {
+              "terminalSurface": "産むが",
+              "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bab6-4558-78ef-88ea-b6ea88870c1c",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bab6-4559-7272-b269-6e691b80541d-1",
+                  "sentenceId": "01a2bab6-4559-7272-b269-6e691b80541d",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "連用"
+                }
+              ]
+            },
+            "destinationNode": {
+              "terminalSurface": "易し。",
+              "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-2",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bab6-4558-78ef-88ea-b6ea88870c1c",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bab6-4559-7272-b269-6e691b80541d-2",
+                  "sentenceId": "01a2bab6-4559-7272-b269-6e691b80541d",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "連用"
+                }
+              ]
+            }
+          },
+          {
+            "sourceNode": {
+              "terminalSurface": "案ずるより",
+              "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-0",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bab6-4558-78ef-88ea-b6ea88870c1c",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bab6-4559-7272-b269-6e691b80541d-0",
+                  "sentenceId": "01a2bab6-4559-7272-b269-6e691b80541d",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "連用"
+                }
+              ]
+            },
+            "destinationNode": {
+              "terminalSurface": "産むが",
+              "terminalId": "4a2994a1-ec7a-438b-a290-0cfb563a5170-1",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bab6-4558-78ef-88ea-b6ea88870c1c",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bab6-4559-7272-b269-6e691b80541d-1",
+                  "sentenceId": "01a2bab6-4559-7272-b269-6e691b80541d",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "連用"
+                }
+              ]
+            }
+          }
+        ],
+        "evidenceKnowledgeList": [
+          {
+            "propositionId": "01a2bab6-4558-78ef-88ea-b6ea88870c1c",
+            "isNegativeMeaning": false,
+            "sentenceId": "01a2bab6-4559-7272-b269-6e691b80541d",
+            "deductionUnits": [
+              "ClauseBaseMatch"
+            ],
+            "featureInfoList": [
+              {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              }
+            ]
+          }
+        ],
+        "deductionPhaseType": 1
+      }
+    }
+  ],
+  "deductionConfiguration": {
+    "actionModeType": 2,
+    "llmModel": "",
+    "llmModelHyperParameters": {},
+    "maxTargetKnowledgeCount": 10
+  }
+}
 ```
 
 ## For details on Input Json 
