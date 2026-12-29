@@ -2,17 +2,17 @@ name: Test And Build
 on:
   workflow_call:
     inputs:
-      target_branch:
+      PJ_BRANCH:
         required: true
         type: string  
-      target_version:
+      PJ_VERSION:
         required: true
         type: string  
 env:
   PJ_ACTOR: toposoid
   PJ_REPO: toposoid-clause-deduction-unit-common-web
-  PJ_BRANCH: ${{ inputs.target_branch }}
-  PJ_VERSION: ${{ inputs.target_version }}
+  PJ_BRANCH: ${{ inputs.PJ_BRANCH }}
+  PJ_VERSION: ${{ inputs.PJ_VERSION }}
 jobs:
   unit-test_toposoid-clause-deduction-unit-common-web-amd64:
     runs-on: [self-hosted, linux, X64]
