@@ -27,7 +27,7 @@ The first startup takes a long time until docker pull finishes.
 # Please refer to the following for information on registering data to try deduction.
 # ref. https://github.com/toposoid/toposoid-knowledge-register-web
 #for example
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -58,7 +58,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 ```
 ```bash
 # Deduction
-TOKEN=$(docker exec $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh" | tr -d '\r\n') && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{"identifier": "ossuser", "key": "CLAUSE_DEDUCTION_UNIT_ENDPOINTS", "value": "[{\"host\":\"toposoid-deduction-unit-exact-match-web\",\"port\":\"9101\",\"name\":\"ClauseBaseMatch\"},{\"host\":\"toposoid-deduction-unit-synonym-match-web\",\"port\":\"9102\",\"name\":\"ClauseSynonymMatch\"},{\"host\":\"toposoid-deduction-unit-image-vector-match-web\",\"port\":\"9104\",\"name\":\"ClauseImageMatch\"},{\"host\":\"toposoid-deduction-unit-table-vector-match-web\",\"port\":\"9107\",\"name\":\"ClauseTableMatch\"}]"}' http://localhost:9015/setData && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+ TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-clause-deduction-unit-common-web/ {print $1}') bash -c "cd /app/toposoid-clause-deduction-unit-common-web && ./get_test_token.sh" | tr -d '\r\n') && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
   "analyzedSentenceObjects": [
     {
       "nodeMap": {
