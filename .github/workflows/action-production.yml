@@ -1,8 +1,6 @@
 name: Test And Build
 on:
-  pull_request:
-    types:
-      - closed
+  push:
     branches:
       - main
     paths-ignore:
@@ -17,14 +15,14 @@ jobs:
   unit-test_toposoid-clause-deduction-unit-common-web-amd64:
     uses: ./.github/workflows/action-amd64.yml
     with:
-      target_branch: ${{ env.PJ_BRANCH }}  
-      target_version: ${{ env.PJ_VERSION }}  
+      PJ_BRANCH: main
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit  
   unit-test_toposoid-clause-deduction-unit-common-web-arm64:
     uses: ./.github/workflows/action-arm64.yml
     with:
-      target_branch: ${{ env.PJ_BRANCH }}  
-      target_version: ${{ env.PJ_VERSION }}  
+      PJ_BRANCH: main
+      PJ_VERSION: 0.7-SNAPSHOT
     secrets: inherit  
   merge-and-push-base-manifest: 
     runs-on: ubuntu-24.04
